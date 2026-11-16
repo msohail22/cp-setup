@@ -1,9 +1,14 @@
-# C++, Clang and CMake
+# C++, Clang, CMake and systems
 
 ## What this is
 
-A list of topics for C++, for the clang toolchain and for CMake. One line for
+A list of topics for C++, for the clang toolchain, for CMake, and for the
+hardware, kernel and networking topics under low latency C++. One line for
 each topic. Two pages on each line.
+
+This file is the one list of topics. The lobster project
+(`msohail22/lobster`) keeps no topic list of its own. Its list moved here on
+2026-11-16, as topics 641 to 727.
 
 The first page is the documents. It tells you the exact rule. The second page
 is a tutorial. It teaches you the topic.
@@ -33,6 +38,24 @@ Read the tutorial first. Then read the documents. Then write code.
 | `Preshing` | Articles on lock free code and memory orders. |
 | `google benchmark` / `GoogleTest` | The benchmark and test libraries. |
 | `clang-tidy docs` | The clang-tidy check list and configuration. |
+| `kernel docs` | The Linux kernel documents. Memory, power, scheduler, networking. |
+| `man pages` | The Linux manual pages on man7.org. The exact system call rule. |
+| `Algorithmica` | A free book on fast code for real CPUs. Caches, pipelines, SIMD. |
+| `Agner Fog` | The microarchitecture manual. How each CPU runs instructions. |
+| `Intel intrinsics` | The list of every SIMD intrinsic and what it does. |
+| `Brendan Gregg` | Articles on Linux performance tools, flame graphs and eBPF. |
+| `Lord of the io_uring` | A guide to io_uring and liburing, with examples. |
+| `DPDK docs` | The DPDK programmer's guide. |
+| `LWN` | Articles that explain one kernel feature in depth. |
+| `RFC` | The internet standards, on rfc-editor.org. |
+| `Wikipedia` | Used for theory with no better first page. |
+| `GitHub` | A project's own repository or document. |
+| `arXiv` | The research paper behind a technique. |
+| `rigtorp` | Articles on ring buffers and lock free queues in C++. |
+| `Seastar` | The shard per core framework and its documents. |
+| `HdrHistogram` | The latency histogram and its documents. |
+| `Google SRE book` / `Google research` / `CACM` | Overload, cascading failure and tail latency. |
+| Other project sites | `jemalloc`, `simdjson`, `ebpf.io`, `hwloc`, `Boost.Context`, `Cloudflare blog`, `Beej's guide`, `Protocol Buffers`, `FlatBuffers`, `Cap'n Proto`, `x86-64 psABI`, `Abseil`, `xxHash`, `memcached blog`: the official page of that one tool. |
 
 ## Rules for this file
 
@@ -774,13 +797,124 @@ Read the tutorial first. Then read the documents. Then write code.
 639. [ ] Property based and fuzz testing — [clang docs](https://clang.llvm.org/docs/SanitizerCoverage.html) · [clang docs](https://clang.llvm.org/docs/UsersManual.html)
 640. [ ] Sanitizers in continuous integration — [clang docs](https://clang.llvm.org/docs/AddressSanitizer.html) · [CMake docs](https://cmake.org/cmake/help/latest/command/target_compile_options.html)
 
+### Hardware, CPU and memory
+
+641. [ ] NUMA and memory placement — [kernel docs](https://docs.kernel.org/admin-guide/mm/numa_memory_policy.html) · [man pages](https://man7.org/linux/man-pages/man7/numa.7.html)
+642. [ ] TLB and huge pages — [kernel docs](https://docs.kernel.org/admin-guide/mm/hugetlbpage.html) · [Algorithmica](https://en.algorithmica.org/hpc/cpu-cache/paging/)
+643. [ ] Transparent huge pages — [kernel docs](https://docs.kernel.org/admin-guide/mm/transhuge.html) · [man pages](https://man7.org/linux/man-pages/man2/madvise.2.html)
+644. [ ] Page faults and mmap — [man pages](https://man7.org/linux/man-pages/man2/mmap.2.html) · [kernel docs](https://docs.kernel.org/mm/page_tables.html)
+645. [ ] Hardware and software prefetching — [Algorithmica](https://en.algorithmica.org/hpc/cpu-cache/prefetching/) · [Algorithmica](https://en.algorithmica.org/hpc/cpu-cache/mlp/)
+646. [ ] Store buffers and memory reordering — [Preshing](https://preshing.com/20120515/memory-reordering-caught-in-the-act/) · [kernel docs](https://docs.kernel.org/core-api/wrappers/memory-barriers.html)
+647. [ ] Pipelining and instruction level parallelism — [Algorithmica](https://en.algorithmica.org/hpc/pipelining/) · [Algorithmica](https://en.algorithmica.org/hpc/pipelining/throughput/)
+648. [ ] Out of order execution and dependency chains — [Algorithmica](https://en.algorithmica.org/hpc/pipelining/hazards/) · [Agner Fog](https://www.agner.org/optimize/microarchitecture.pdf)
+649. [ ] Branchless code — [Algorithmica](https://en.algorithmica.org/hpc/pipelining/branchless/) · [Compiler Explorer](https://godbolt.org/)
+650. [ ] Code layout, loop alignment and the micro-op cache — [Algorithmica](https://en.algorithmica.org/hpc/architecture/layout/) · [Agner Fog](https://www.agner.org/optimize/microarchitecture.pdf)
+651. [ ] SMT and hyper-threading contention — [kernel docs](https://docs.kernel.org/admin-guide/hw-vuln/core-scheduling.html) · [kernel docs](https://docs.kernel.org/admin-guide/cputopology.html)
+652. [ ] Frequency scaling and turbo — [kernel docs](https://docs.kernel.org/admin-guide/pm/cpufreq.html) · [kernel docs](https://docs.kernel.org/admin-guide/pm/amd-pstate.html)
+653. [ ] C-states and cpuidle — [kernel docs](https://docs.kernel.org/admin-guide/pm/cpuidle.html) · [kernel docs](https://docs.kernel.org/power/pm_qos_interface.html)
+654. [ ] Non-temporal stores and write combining — [Algorithmica](https://en.algorithmica.org/hpc/cpu-cache/bandwidth/) · [Intel intrinsics](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html)
+655. [ ] Memory bandwidth and cache allocation with resctrl — [kernel docs](https://docs.kernel.org/filesystems/resctrl.html) · [Algorithmica](https://en.algorithmica.org/hpc/cpu-cache/sharing/)
+656. [ ] Cache associativity and 4K aliasing — [Algorithmica](https://en.algorithmica.org/hpc/cpu-cache/associativity/) · [Agner Fog](https://www.agner.org/optimize/microarchitecture.pdf)
+657. [ ] Slab, arena and pool allocators — [kernel docs](https://docs.kernel.org/mm/slab.html) · [jemalloc](https://jemalloc.net/jemalloc.3.html)
+658. [ ] Fragmentation and slab calcification — [kernel docs](https://docs.kernel.org/admin-guide/mm/concepts.html) · [jemalloc](https://jemalloc.net/jemalloc.3.html)
+659. [ ] Cache-oblivious layout — [Algorithmica](https://en.algorithmica.org/hpc/external-memory/oblivious/) · [Algorithmica](https://en.algorithmica.org/hpc/data-structures/s-tree/)
+
+### SIMD in depth
+
+660. [ ] Intrinsics with immintrin.h — [Intel intrinsics](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html) · [Algorithmica](https://en.algorithmica.org/hpc/simd/intrinsics/)
+661. [ ] Masking and predication — [Algorithmica](https://en.algorithmica.org/hpc/simd/masking/) · [Intel intrinsics](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html)
+662. [ ] Shuffles, permutes and horizontal operations — [Algorithmica](https://en.algorithmica.org/hpc/simd/shuffling/) · [Algorithmica](https://en.algorithmica.org/hpc/simd/reduction/)
+663. [ ] Aligned and unaligned loads — [Algorithmica](https://en.algorithmica.org/hpc/simd/moving/) · [Algorithmica](https://en.algorithmica.org/hpc/cpu-cache/alignment/)
+664. [ ] SWAR, pdep and pext — [Wikipedia](https://en.wikipedia.org/wiki/SWAR) · [Intel intrinsics](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html)
+665. [ ] SIMD parsing, simdjson style — [simdjson](https://simdjson.org/) · [arXiv](https://arxiv.org/abs/1902.08318)
+666. [ ] Gather, scatter and SVE — [Intel intrinsics](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html) · [LLVM docs](https://llvm.org/docs/Vectorizers.html)
+
+### Concurrency for low latency
+
+667. [ ] SPSC ring buffers — [rigtorp](https://rigtorp.se/ringbuffer/) · [GitHub](https://github.com/rigtorp/SPSCQueue)
+668. [ ] MPSC and MPMC queues — [GitHub](https://github.com/rigtorp/MPMCQueue) · [GitHub](https://github.com/cameron314/concurrentqueue)
+669. [ ] Hazard pointers, RCU and epoch reclamation — [kernel docs](https://docs.kernel.org/RCU/whatisRCU.html) · [Preshing](https://preshing.com/20160726/using-quiescent-states-to-reclaim-memory/)
+670. [ ] Seqlocks — [kernel docs](https://docs.kernel.org/locking/seqlock.html) · [GitHub](https://github.com/rigtorp/Seqlock)
+671. [ ] Futexes and backoff — [man pages](https://man7.org/linux/man-pages/man7/futex.7.html) · [Preshing](https://preshing.com/20120226/roll-your-own-lightweight-mutex/)
+672. [ ] Thread affinity and pinning — [man pages](https://man7.org/linux/man-pages/man2/sched_setaffinity.2.html) · [man pages](https://man7.org/linux/man-pages/man7/cpuset.7.html)
+673. [ ] Shard per core, share nothing — [Seastar](https://seastar.io/shared-nothing/) · [GitHub](https://github.com/scylladb/seastar/blob/master/doc/tutorial.md)
+674. [ ] Work stealing — [Wikipedia](https://en.wikipedia.org/wiki/Work_stealing) · [Wikipedia](https://en.wikipedia.org/wiki/Cilk)
+675. [ ] Fibers and stackful coroutines — [Boost.Context](https://www.boost.org/doc/libs/release/libs/context/doc/html/index.html) · [Wikipedia](https://en.wikipedia.org/wiki/Fiber_%28computer_science%29)
+
+### Linux kernel and I/O
+
+676. [ ] System call cost and the vDSO — [man pages](https://man7.org/linux/man-pages/man7/vdso.7.html) · [man pages](https://man7.org/linux/man-pages/man2/syscall.2.html)
+677. [ ] epoll and event loops — [man pages](https://man7.org/linux/man-pages/man7/epoll.7.html) · [man pages](https://man7.org/linux/man-pages/man2/epoll_wait.2.html)
+678. [ ] recvmmsg and sendmmsg batching — [man pages](https://man7.org/linux/man-pages/man2/recvmmsg.2.html) · [man pages](https://man7.org/linux/man-pages/man2/sendmmsg.2.html)
+679. [ ] io_uring — [man pages](https://man7.org/linux/man-pages/man7/io_uring.7.html) · [Lord of the io_uring](https://unixism.net/loti/what_is_io_uring.html)
+680. [ ] io_uring queues and liburing — [man pages](https://man7.org/linux/man-pages/man2/io_uring_setup.2.html) · [Lord of the io_uring](https://unixism.net/loti/tutorial/index.html)
+681. [ ] AF_XDP and XDP — [kernel docs](https://docs.kernel.org/networking/af_xdp.html) · [GitHub](https://github.com/xdp-project/xdp-tutorial)
+682. [ ] eBPF — [kernel docs](https://docs.kernel.org/bpf/index.html) · [ebpf.io](https://ebpf.io/what-is-ebpf/)
+683. [ ] DPDK and poll mode drivers — [DPDK docs](https://doc.dpdk.org/guides/prog_guide/overview.html) · [DPDK docs](https://doc.dpdk.org/guides/prog_guide/mempool_lib.html)
+684. [ ] RDMA and InfiniBand — [kernel docs](https://docs.kernel.org/infiniband/index.html) · [GitHub](https://github.com/linux-rdma/rdma-core)
+685. [ ] Zero copy with MSG_ZEROCOPY and splice — [kernel docs](https://docs.kernel.org/networking/msg_zerocopy.html) · [man pages](https://man7.org/linux/man-pages/man2/splice.2.html)
+686. [ ] mmap, direct I/O and the page cache — [man pages](https://man7.org/linux/man-pages/man2/open.2.html) · [kernel docs](https://docs.kernel.org/mm/page_cache.html)
+687. [ ] The path of a received packet — [Cloudflare blog](https://blog.cloudflare.com/how-to-receive-a-million-packets/) · [kernel docs](https://docs.kernel.org/networking/skbuff.html)
+688. [ ] Interrupts, softirq, NAPI and coalescing — [kernel docs](https://docs.kernel.org/networking/napi.html) · [kernel docs](https://docs.kernel.org/networking/net_dim.html)
+689. [ ] RSS, RPS and RFS flow steering — [kernel docs](https://docs.kernel.org/networking/scaling.html) · [kernel docs](https://docs.kernel.org/networking/multiqueue.html)
+690. [ ] SO_REUSEPORT — [man pages](https://man7.org/linux/man-pages/man7/socket.7.html) · [LWN](https://lwn.net/Articles/542629/)
+691. [ ] Scheduler classes and SCHED_FIFO — [man pages](https://man7.org/linux/man-pages/man7/sched.7.html) · [kernel docs](https://docs.kernel.org/scheduler/sched-rt-group.html)
+692. [ ] isolcpus and nohz_full — [kernel docs](https://docs.kernel.org/timers/no_hz.html) · [kernel docs](https://docs.kernel.org/admin-guide/cpu-isolation.html)
+693. [ ] cgroups and container latency — [kernel docs](https://docs.kernel.org/admin-guide/cgroup-v2.html) · [man pages](https://man7.org/linux/man-pages/man7/cgroups.7.html)
+694. [ ] CPU topology and hwloc — [kernel docs](https://docs.kernel.org/admin-guide/cputopology.html) · [hwloc](https://www.open-mpi.org/projects/hwloc/)
+695. [ ] PCIe, DMA and DDIO — [kernel docs](https://docs.kernel.org/core-api/dma-api-howto.html) · [DPDK docs](https://doc.dpdk.org/guides/prog_guide/perf_opt_guidelines.html)
+696. [ ] Spectre mitigations and their cost — [kernel docs](https://docs.kernel.org/admin-guide/hw-vuln/spectre.html) · [Brendan Gregg](https://www.brendangregg.com/blog/2018-02-09/kpti-kaiser-meltdown-performance.html)
+
+### Networking
+
+697. [ ] UDP sockets — [man pages](https://man7.org/linux/man-pages/man7/udp.7.html) · [Beej's guide](https://beej.us/guide/bgnet/html/)
+698. [ ] Consistent hashing — [Wikipedia](https://en.wikipedia.org/wiki/Consistent_hashing) · [Wikipedia](https://en.wikipedia.org/wiki/Rendezvous_hashing)
+699. [ ] MTU, TSO and GRO — [kernel docs](https://docs.kernel.org/networking/segmentation-offloads.html) · [kernel docs](https://docs.kernel.org/networking/checksum-offloads.html)
+700. [ ] NIC hardware timestamping and PTP — [kernel docs](https://docs.kernel.org/networking/timestamping.html) · [kernel docs](https://docs.kernel.org/driver-api/ptp.html)
+701. [ ] Protocol framing and varints — [GitHub](https://github.com/memcached/memcached/blob/master/doc/protocol.txt) · [Protocol Buffers](https://protobuf.dev/programming-guides/encoding/)
+702. [ ] Serialisation with FlatBuffers, Cap'n Proto and SBE — [FlatBuffers](https://flatbuffers.dev/) · [Cap'n Proto](https://capnproto.org/)
+703. [ ] Backpressure and flow control — [Wikipedia](https://en.wikipedia.org/wiki/Flow_control_%28data%29) · [man pages](https://man7.org/linux/man-pages/man7/tcp.7.html)
+704. [ ] Head of line blocking — [Wikipedia](https://en.wikipedia.org/wiki/Head-of-line_blocking) · [RFC](https://www.rfc-editor.org/rfc/rfc9000.html)
+705. [ ] Tail at scale and hedged requests — [Google research](https://research.google/pubs/the-tail-at-scale/) · [CACM](https://cacm.acm.org/research/the-tail-at-scale/)
+706. [ ] Admission control and load shedding — [Google SRE book](https://sre.google/sre-book/handling-overload/) · [Google SRE book](https://sre.google/sre-book/addressing-cascading-failures/)
+707. [ ] TCP congestion control, Nagle and delayed ACK — [man pages](https://man7.org/linux/man-pages/man7/tcp.7.html) · [RFC](https://www.rfc-editor.org/rfc/rfc5681.html)
+708. [ ] Multicast, QUIC and bufferbloat — [RFC](https://www.rfc-editor.org/rfc/rfc9000.html) · [Wikipedia](https://en.wikipedia.org/wiki/Bufferbloat)
+
+### Measurement and latency
+
+709. [ ] rdtsc and the invariant TSC — [Intel intrinsics](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html) · [kernel docs](https://docs.kernel.org/timers/timekeeping.html)
+710. [ ] Clock sources and clock_gettime — [man pages](https://man7.org/linux/man-pages/man2/clock_gettime.2.html) · [man pages](https://man7.org/linux/man-pages/man7/time.7.html)
+711. [ ] Latency percentiles and coordinated omission — [GitHub](https://github.com/giltene/wrk2) · [HdrHistogram](https://hdrhistogram.org/)
+712. [ ] HdrHistogram — [HdrHistogram](https://hdrhistogram.org/) · [GitHub](https://github.com/HdrHistogram/HdrHistogram_c)
+713. [ ] Hardware performance counters — [man pages](https://man7.org/linux/man-pages/man2/perf_event_open.2.html) · [Algorithmica](https://en.algorithmica.org/hpc/profiling/events/)
+714. [ ] Top-down microarchitecture analysis — [perf wiki](https://perfwiki.github.io/main/top-down-analysis/) · [Algorithmica](https://en.algorithmica.org/hpc/profiling/)
+715. [ ] Flame graphs and off-CPU analysis — [Brendan Gregg](https://www.brendangregg.com/flamegraphs.html) · [Brendan Gregg](https://www.brendangregg.com/offcpuanalysis.html)
+716. [ ] bpftrace and tracepoints — [GitHub](https://github.com/bpftrace/bpftrace) · [Brendan Gregg](https://www.brendangregg.com/ebpf.html)
+717. [ ] Benchmark noise and A/A runs — [Algorithmica](https://en.algorithmica.org/hpc/profiling/noise/) · [google benchmark](https://google.github.io/benchmark/reducing_variance.html)
+718. [ ] Queueing theory and Little's law — [Wikipedia](https://en.wikipedia.org/wiki/Little%27s_law) · [Wikipedia](https://en.wikipedia.org/wiki/M/M/1_queue)
+719. [ ] Percentile estimation, t-digest against HdrHistogram — [GitHub](https://github.com/tdunning/t-digest) · [HdrHistogram](https://hdrhistogram.org/)
+
+### Compiler details for the hot path
+
+720. [ ] restrict and pointer aliasing — [cppreference](https://en.cppreference.com/c/language/restrict) · [Algorithmica](https://en.algorithmica.org/hpc/compilation/contracts/)
+721. [ ] Hot and cold code splitting — [clang docs](https://clang.llvm.org/docs/AttributeReference.html) · [Algorithmica](https://en.algorithmica.org/hpc/architecture/layout/)
+722. [ ] Calling conventions and register pressure — [Algorithmica](https://en.algorithmica.org/hpc/architecture/functions/) · [x86-64 psABI](https://gitlab.com/x86-psABIs/x86-64-ABI)
+723. [ ] BOLT post link optimisation — [GitHub](https://github.com/llvm/llvm-project/blob/main/bolt/README.md) · [LLVM docs](https://llvm.org/docs/CommandGuide/llvm-mca.html)
+
+### Caches and data structures
+
+724. [ ] Open addressing hash tables — [Wikipedia](https://en.wikipedia.org/wiki/Open_addressing) · [Abseil](https://abseil.io/about/design/swisstables)
+725. [ ] Hash functions and xxHash — [xxHash](https://xxhash.com/) · [Preshing](https://preshing.com/20110504/hash-collision-probabilities/)
+726. [ ] Timer wheels — [LWN](https://lwn.net/Articles/646950/) · [kernel docs](https://docs.kernel.org/timers/highres.html)
+727. [ ] Eviction policies, LRU, CLOCK and TinyLFU — [memcached blog](https://memcached.org/blog/modern-lru/) · [arXiv](https://arxiv.org/abs/1512.00727)
+
 ### Projects to build
 
-641. [ ] A vector clone — [cppreference](https://en.cppreference.com/cpp/container/vector) · [hacking C++](https://hackingcpp.com/cpp/std/vector)
-642. [ ] An arena allocator — [cppreference](https://en.cppreference.com/cpp/header/memory_resource) · [hacking C++](https://hackingcpp.com/cpp/design/allocators)
-643. [ ] A function_ref — [cppreference](https://en.cppreference.com/cpp/utility/functional/function) · [hacking C++](https://hackingcpp.com/cpp/design/function_objects)
-644. [ ] A thread pool — [cppreference](https://en.cppreference.com/cpp/thread/jthread) · [Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
-645. [ ] An expression evaluator with variant — [cppreference](https://en.cppreference.com/cpp/utility/variant) · [hacking C++](https://hackingcpp.com/cpp/lang/custom_type_basics)
-646. [ ] A clang-tidy check — [clang-tidy docs](https://clang.llvm.org/extra/clang-tidy/) · [clang docs](https://clang.llvm.org/docs/LibASTMatchersTutorial.html)
-647. [ ] An installable CMake package — [CMake docs](https://cmake.org/cmake/help/latest/manual/cmake-packages.7.html) · [CMake tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/Installation%20Commands%20and%20Concepts.html)
-648. [ ] A small intrusive linked list — [cppreference](https://en.cppreference.com/cpp/language/pointer) · [hacking C++](https://hackingcpp.com/cpp/design/node_based_data_structures)
+728. [ ] A vector clone — [cppreference](https://en.cppreference.com/cpp/container/vector) · [hacking C++](https://hackingcpp.com/cpp/std/vector)
+729. [ ] An arena allocator — [cppreference](https://en.cppreference.com/cpp/header/memory_resource) · [hacking C++](https://hackingcpp.com/cpp/design/allocators)
+730. [ ] A function_ref — [cppreference](https://en.cppreference.com/cpp/utility/functional/function) · [hacking C++](https://hackingcpp.com/cpp/design/function_objects)
+731. [ ] A thread pool — [cppreference](https://en.cppreference.com/cpp/thread/jthread) · [Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+732. [ ] An expression evaluator with variant — [cppreference](https://en.cppreference.com/cpp/utility/variant) · [hacking C++](https://hackingcpp.com/cpp/lang/custom_type_basics)
+733. [ ] A clang-tidy check — [clang-tidy docs](https://clang.llvm.org/extra/clang-tidy/) · [clang docs](https://clang.llvm.org/docs/LibASTMatchersTutorial.html)
+734. [ ] An installable CMake package — [CMake docs](https://cmake.org/cmake/help/latest/manual/cmake-packages.7.html) · [CMake tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/Installation%20Commands%20and%20Concepts.html)
+735. [ ] A small intrusive linked list — [cppreference](https://en.cppreference.com/cpp/language/pointer) · [hacking C++](https://hackingcpp.com/cpp/design/node_based_data_structures)
